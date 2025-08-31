@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Greenwood High School - Updates</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      :root {
+        --primary: #1a4b8c;
+        --secondary: #f37f21;
+        --accent: #28a745;
+        --light: #f8f9fa;
+        --dark: #343a40;
+        --success: #28a745;
+        --warning: #ffc107;
+        --danger: #dc3545;
+        --gray: #6c757d;
+      }
+
+      body {
+        background-color: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      /* Header Styles */
+      header {
+        background: linear-gradient(135deg, var(--primary) 0%, #0d3268 100%);
+        color: white;
+        padding: 15px 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .logo img {
+        height: 60px;
+        width: auto;
+      }
+
+      .logo-text {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .logo h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+      }
+
+      .logo p {
+        font-size: 0.9rem;
+        opacity: 0.9;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 25px;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        padding: 5px 10px;
+        border-radius: 4px;
+      }
+
+      nav a:hover,
+      nav a.active {
+        background-color: rgba(255, 255, 255, 0.15);
+      }
+
+      /* Hero Section */
+      .hero {
+        background: url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80")
+          no-repeat center center/cover;
+        height: 450px;
+        display: flex;
+        align-items: center;
+        position: relative;
+        color: white;
+        text-align: center;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+      }
+
+      .hero-content {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .hero h2 {
+        font-size: 2.8rem;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 28px;
+        background-color: var(--secondary);
+        color: white;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-size: 1.1rem;
+      }
+
+      .btn:hover {
+        background-color: #e27114;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Updates Section */
+      .section-title {
+        text-align: center;
+        margin: 50px 0 30px;
+        color: var(--primary);
+        font-size: 2.2rem;
+        position: relative;
+        padding-bottom: 15px;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background-color: var(--secondary);
+      }
+
+      .updates-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 30px;
+        margin-bottom: 50px;
+      }
+
+      .update-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .update-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .update-img {
+        height: 200px;
+        width: 100%;
+        object-fit: cover;
+      }
+
+      .update-content {
+        padding: 20px;
+      }
+
+      .update-date {
+        color: var(--secondary);
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+        display: block;
+      }
+
+      .update-title {
+        font-size: 1.4rem;
+        margin-bottom: 15px;
+        color: var(--dark);
+      }
+
+      .update-desc {
+        color: var(--gray);
+        margin-bottom: 20px;
+        line-height: 1.6;
+      }
+
+      .read-more {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: gap 0.3s ease;
+      }
+
+      .read-more:hover {
+        gap: 10px;
+      }
+
+      /* Events Section */
+      .events {
+        background-color: var(--light);
+        padding: 60px 0;
+      }
+
+      .events-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+      }
+
+      .event-card {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .event-date {
+        background-color: var(--primary);
+        color: white;
+        padding: 15px;
+        border-radius: 10px;
+        width: 70px;
+        margin-bottom: 20px;
+      }
+
+      .event-day {
+        font-size: 1.8rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      .event-month {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+      }
+
+      .event-title {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+        color: var(--dark);
+      }
+
+      .event-desc {
+        color: var(--gray);
+        margin-bottom: 20px;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--dark);
+        color: white;
+        padding: 60px 0 30px;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+
+      .footer-column h3 {
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+        position: relative;
+        padding-bottom: 10px;
+      }
+
+      .footer-column h3::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background-color: var(--secondary);
+      }
+
+      .footer-column p {
+        margin-bottom: 20px;
+        opacity: 0.8;
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 12px;
+      }
+
+      .footer-links a {
+        color: white;
+        text-decoration: none;
+        opacity: 0.8;
+        transition: opacity 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .footer-links a:hover {
+        opacity: 1;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .social-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        color: white;
+        transition: all 0.3s ease;
+      }
+
+      .social-links a:hover {
+        background-color: var(--secondary);
+        transform: translateY(-3px);
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        opacity: 0.7;
+        font-size: 0.9rem;
+      }
+
+      /* Mobile Navigation */
+      .mobile-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 992px) {
+        nav ul {
+          gap: 15px;
+        }
+
+        .hero h2 {
+          font-size: 2.2rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+          gap: 15px;
+        }
+
+        .logo {
+          justify-content: center;
+        }
+
+        nav ul {
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .mobile-toggle {
+          display: block;
+          position: absolute;
+          top: 20px;
+          right: 20px;
+        }
+
+        nav {
+          display: none;
+          width: 100%;
+        }
+
+        nav.active {
+          display: block;
+        }
+
+        .hero {
+          height: 400px;
+        }
+
+        .hero h2 {
+          font-size: 1.8rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .updates-container,
+        .events-container {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          height: 350px;
+        }
+
+        .section-title {
+          font-size: 1.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <i class="fas fa-graduation-cap fa-3x"></i>
+            <div class="logo-text">
+              <h1>Greenwood High School</h1>
+              <p>Excellence in Education Since 1985</p>
+            </div>
+          </div>
+          <button class="mobile-toggle" id="mobileToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <nav id="mainNav">
+            <ul>
+              <li><a href="#" class="active">Home</a></li>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Academics</a></li>
+              <li><a href="#">Updates</a></li>
+              <li><a href="#">Events</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h2>Welcome to Greenwood High School</h2>
+        <p>
+          Stay updated with the latest news, events, and announcements from our
+          school community.
+        </p>
+        <a href="#updates" class="btn">View Updates</a>
+      </div>
+    </section>
+
+    <!-- Updates Section -->
+    <section id="updates" class="container">
+      <h2 class="section-title">Latest Updates</h2>
+      <div class="updates-container">
+        <!-- Update 1 -->
+        <div class="update-card">
+          <img
+            src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            alt="Science Fair"
+            class="update-img"
+          />
+          <div class="update-content">
+            <span class="update-date"
+              ><i class="far fa-calendar-alt"></i> October 15, 2023</span
+            >
+            <h3 class="update-title">Annual Science Fair Results</h3>
+            <p class="update-desc">
+              Congratulations to all participants in our Annual Science Fair.
+              The projects this year were exceptional!
+            </p>
+            <a href="#" class="read-more"
+              >Read More <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+
+        <!-- Update 2 -->
+        <div class="update-card">
+          <img
+            src="https://images.unsplash.com/photo-1541336032412-2048a678540d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            alt="Basketball Team"
+            class="update-img"
+          />
+          <div class="update-content">
+            <span class="update-date"
+              ><i class="far fa-calendar-alt"></i> October 10, 2023</span
+            >
+            <h3 class="update-title">Basketball Team Wins Championship</h3>
+            <p class="update-desc">
+              Our boys basketball team has won the state championship after an
+              exciting final game.
+            </p>
+            <a href="#" class="read-more"
+              >Read More <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+
+        <!-- Update 3 -->
+        <div class="update-card">
+          <img
+            src="https://images.unsplash.com/photo-1584697964358-3e14ca57658b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            alt="Parent Teacher Conference"
+            class="update-img"
+          />
+          <div class="update-content">
+            <span class="update-date"
+              ><i class="far fa-calendar-alt"></i> October 5, 2023</span
+            >
+            <h3 class="update-title">Parent-Teacher Conference Schedule</h3>
+            <p class="update-desc">
+              The upcoming parent-teacher conferences will be held from November
+              10-12. Please schedule your appointments.
+            </p>
+            <a href="#" class="read-more"
+              >Read More <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events">
+      <div class="container">
+        <h2 class="section-title">Upcoming Events</h2>
+        <div class="events-container">
+          <!-- Event 1 -->
+          <div class="event-card">
+            <div class="event-date">
+              <div class="event-day">25</div>
+              <div class="event-month">Oct</div>
+            </div>
+            <h3 class="event-title">Career Day</h3>
+            <p class="event-desc">
+              Professionals from various fields will share their experiences
+              with students.
+            </p>
+            <a href="#" class="btn">More Info</a>
+          </div>
+
+          <!-- Event 2 -->
+          <div class="event-card">
+            <div class="event-date">
+              <div class="event-day">31</div>
+              <div class="event-month">Oct</div>
+            </div>
+            <h3 class="event-title">Halloween Festival</h3>
+            <p class="event-desc">
+              Annual Halloween costume contest and festival for all grades.
+            </p>
+            <a href="#" class="btn">More Info</a>
+          </div>
+
+          <!-- Event 3 -->
+          <div class="event-card">
+            <div class="event-date">
+              <div class="event-day">11</div>
+              <div class="event-month">Nov</div>
+            </div>
+            <h3 class="event-title">Veterans Day Assembly</h3>
+            <p class="event-desc">
+              Special assembly to honor our veterans with guest speakers.
+            </p>
+            <a href="#" class="btn">More Info</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>About Us</h3>
+            <p>
+              Greenwood High School is committed to providing quality education
+              and fostering a nurturing environment for students to grow and
+              excel.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li>
+                <a href="#"><i class="fas fa-arrow-right"></i> Home</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-arrow-right"></i> About Us</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-arrow-right"></i> Academics</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-arrow-right"></i> Updates</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-arrow-right"></i> Events</a>
+              </li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Contact Us</h3>
+            <ul class="footer-links">
+              <li>
+                <i class="fas fa-map-marker-alt"></i> 123 Education Lane,
+                Academic City
+              </li>
+              <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+              <li><i class="fas fa-envelope"></i> info@greenwoodhigh.edu</li>
+            </ul>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>&copy; 2023 Greenwood High School. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile Navigation Toggle
+      document
+        .getElementById("mobileToggle")
+        .addEventListener("click", function () {
+          document.getElementById("mainNav").classList.toggle("active");
+        });
+
+      // Simple animation for update cards on scroll
+      document.addEventListener("DOMContentLoaded", function () {
+        const updateCards = document.querySelectorAll(".update-card");
+
+        function checkScroll() {
+          updateCards.forEach((card) => {
+            const cardPosition = card.getBoundingClientRect().top;
+            const screenPosition = window.innerHeight / 1.3;
+
+            if (cardPosition < screenPosition) {
+              card.style.opacity = 1;
+              card.style.transform = "translateY(0)";
+            }
+          });
+        }
+
+        // Set initial state for animation
+        updateCards.forEach((card) => {
+          card.style.opacity = 0;
+          card.style.transform = "translateY(20px)";
+          card.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+        });
+
+        window.addEventListener("scroll", checkScroll);
+        checkScroll(); // Check on initial load
+      });
+    </script>
+  </body>
+</html>
